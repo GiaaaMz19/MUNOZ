@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KDS Cocina - Dashboard en Tiempo Real</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <div class="brand-icon" style="background: linear-gradient(135deg, var(--accent-amber), #d97706);">🔥</div>
+      <h2>KDS Kitchen Display</h2>
+    </div>
+    <div class="user-badge">
+      <div class="status-dot"></div>
+      Chef / Cocina: <span id="userSpan">--</span>
+    </div>
+  </header>
+
+  <main class="panel-card">
+    <div class="panel-title" style="margin-bottom: 2rem;">
+      <span>Comandas Entrantes</span>
+      <span style="font-size: 0.85rem; color: var(--text-muted);" id="orderCount">0 pedidos activos</span>
+    </div>
+    <div id="kitchenOrders" class="kanban-grid"></div>
+  </main>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="js/cocinero.js"></script>
+</body>
+</html>

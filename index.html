@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RestoTime OS - Sistema en Tiempo Real</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="landing-container">
+    
+    <!-- Columna Izquierda: Información / Branding -->
+    <section class="hero-section">
+      <div class="hero-badge">
+        <span class="status-dot"></span> Socket.IO WebSockets Active
+      </div>
+      
+      <h1 class="hero-title">Comunicación en cocina y sala en tiempo real.</h1>
+      
+      <p class="hero-description">
+        Sincronización instantánea entre Mozos y Cocineros. Reduce los tiempos de espera y optimiza las comandas de tu restaurante sin recargar la página.
+      </p>
+
+      <div class="hero-features">
+        <div class="feature-box">
+          <h4>⚡ Latencia Cero</h4>
+          <p>Notificaciones push enviadas al instante por WebSockets.</p>
+        </div>
+        <div class="feature-box">
+          <h4>🛡️ Control de Roles</h4>
+          <p>Paneles personalizados para la sala y la cocina.</p>
+        </div>
+        <div class="feature-box">
+          <h4>💾 Persistencia</h4>
+          <p>Almacenamiento permanente respaldado en MongoDB.</p>
+        </div>
+        <div class="feature-box">
+          <h4>📊 Estado Dinámico</h4>
+          <p>Pasa de "En Preparación" a "Listo para Servir" con un clic.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Columna Derecha: Formulario de Login -->
+    <section>
+      <div class="login-card-hero">
+        
+        <div style="margin-bottom: 1.5rem;">
+          <h2 style="font-size: 1.35rem; font-weight: 800;">Iniciar Sesión</h2>
+          <p style="font-size: 0.85rem; color: var(--text-muted);">Selecciona tu rol e ingresa a la plataforma</p>
+        </div>
+
+        <!-- Selector de Rol -->
+        <div class="role-tabs">
+          <div class="role-tab active" id="tabMozo" onclick="selectRoleTab('mozo')">
+            🛎️ Mozo
+          </div>
+          <div class="role-tab" id="tabCocina" onclick="selectRoleTab('cocina')">
+            👨‍🍳 Cocinero
+          </div>
+        </div>
+
+        <!-- Caja de Error -->
+        <div id="errorBox" class="error-box">
+          <span>⚠️</span> <span id="errorText">Credenciales inválidas</span>
+        </div>
+
+        <form id="loginForm">
+          <div class="input-group">
+            <input type="text" id="username" class="input-field" placeholder="Nombre de usuario" required autocomplete="off">
+            <span class="input-icon">👤</span>
+          </div>
+
+          <div class="input-group">
+            <input type="password" id="password" class="input-field" placeholder="Contraseña" required>
+            <span class="input-icon">🔒</span>
+          </div>
+
+          <button type="submit" class="btn-primary">
+            <span>Entrar al Dashboard</span> ➔
+          </button>
+        </form>
+
+        <!-- Botones de Autocompletado Demo -->
+        <div class="quick-users">
+          <p>Acceso rápido de prueba:</p>
+          <div class="quick-btn-group">
+            <button class="btn-chip" onclick="fillQuickUser('mozo1', '123')">⚡ Demo Mozo</button>
+            <button class="btn-chip" onclick="fillQuickUser('cocina', '123')">🔥 Demo Cocina</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </div>
+
+  <script src="js/login.js"></script>
+</body>
+</html>

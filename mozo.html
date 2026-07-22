@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Terminal Mozo - Gestor de Pedidos</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Alerta Flotante Toast -->
+  <div id="notification" class="toast-notification">
+    <div style="width: 10px; height: 10px; background: var(--accent-emerald); border-radius: 50%;"></div>
+    <span id="notifText" style="font-weight: 600; font-size: 0.9rem;"></span>
+  </div>
+
+  <header>
+    <div class="brand">
+      <div class="brand-icon">⚡</div>
+      <h2>RestoTime OS</h2>
+    </div>
+    <div class="user-badge">
+      <div class="status-dot"></div>
+      Mozo Activo: <span id="userSpan">--</span>
+    </div>
+  </header>
+
+  <main class="dashboard-grid">
+    <!-- Panel Izquierdo: Toma de Pedidos -->
+    <section class="panel-card">
+      <div class="panel-title">
+        <span>Nuevo Pedido</span>
+        <span style="font-size: 0.8rem; color: var(--text-dim);">Cmd + N</span>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="tableSelect">Ubicación / Mesa</label>
+        <select id="tableSelect">
+          <option value="Mesa 1">Mesa 1 — Terraza</option>
+          <option value="Mesa 2">Mesa 2 — Terraza</option>
+          <option value="Mesa 3">Mesa 3 — Salón Principal</option>
+          <option value="Mesa 4">Mesa 4 — Salón Principal</option>
+          <option value="Mesa VIP">Mesa VIP — Reservados</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Selección de Platos</label>
+        <div class="menu-grid">
+          <label class="menu-item-option">
+            <span>🍔 Hamburguesa Gourmet</span>
+            <input type="checkbox" value="Hamburguesa Gourmet">
+          </label>
+          <label class="menu-item-option">
+            <span>🥗 Ensalada César</span>
+            <input type="checkbox" value="Ensalada César">
+          </label>
+          <label class="menu-item-option">
+            <span>🍕 Pizza Napolitana</span>
+            <input type="checkbox" value="Pizza Napolitana">
+          </label>
+          <label class="menu-item-option">
+            <span>🥤 Refresco Artesanal</span>
+            <input type="checkbox" value="Refresco Artesanal">
+          </label>
+        </div>
+      </div>
+
+      <button class="btn-primary" onclick="crearPedido()">
+        <span>Enviar a Cocina</span> ➔
+      </button>
+    </section>
+
+    <!-- Panel Derecho: Tablero Realtime -->
+    <section class="panel-card">
+      <div class="panel-title">
+        <span>Estado de Comandas</span>
+        <span style="font-size: 0.85rem; color: var(--accent-emerald);">● Sincronizado</span>
+      </div>
+      <div id="ordersList" class="kanban-grid"></div>
+    </section>
+  </main>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="js/mozo.js"></script>
+</body>
+</html>
